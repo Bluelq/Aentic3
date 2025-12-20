@@ -7,25 +7,8 @@ import { Footer } from "@/components/footer"
 import { ThemeProvider } from "@/components/theme-provider"
 import { GeometricBackground } from "@/components/geometric-background"
 import { CookieConsent } from "@/components/cookie-consent"
-import { Analytics } from '@vercel/analytics/next';
- 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return (
-    <html lang="en">
-      <head>
-        <title>Next.js</title>
-      </head>
-      <body>
-        {children}
-        <Analytics />
-      </body>
-    </html>
-  );
-}
+import { Analytics } from '@vercel/analytics/next'
+
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
@@ -42,7 +25,7 @@ export const metadata: Metadata = {
   title: "Aentic AI - Transforming Ideas into Intelligent Applications",
   description:
     "Specialized AI solutions that solve real-world challenges with a human-centered approach and minimal technical barriers.",
-    generator: 'v0.dev'
+  generator: 'v0.dev'
 }
 
 export default function RootLayout({
@@ -59,6 +42,7 @@ export default function RootLayout({
           <main>{children}</main>
           <Footer />
           <CookieConsent />
+          <Analytics />
         </ThemeProvider>
       </body>
     </html>
