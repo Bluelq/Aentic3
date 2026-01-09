@@ -136,7 +136,7 @@ export function Footer() {
         </div>
         <div className="border-t mt-6 pt-4">
           <div className="flex flex-col md:flex-row justify-between items-center mb-4">
-            <p className="text-black dark:text-white text-xs">© 2025 Aentic. All rights reserved.</p>
+            <p className="text-black dark:text-white text-xs">© 2026 Aentic. All rights reserved.</p>
             <div className="flex flex-wrap justify-center gap-4 mt-2 md:mt-0">
               <Link href="/privacy" className="text-black dark:text-white hover:underline text-xs">
                 Privacy Policy

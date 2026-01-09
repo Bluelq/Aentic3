@@ -311,7 +311,7 @@ export default function CookiePolicyPage() {
 
         <section>
           <h2 className="text-2xl font-semibold mb-4">Last Updated</h2>
-          <p>This Cookie Policy was last updated on April 29th, 2025</p>
+          <p>This Cookie Policy was last updated on April 29th, 2026</p>
         </section>
       </div>
     </main>

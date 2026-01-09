@@ -3,7 +3,7 @@ export default function TermsOfUsePage() {
     <main className="container mx-auto px-4 py-12">
       <div className="max-w-4xl mx-auto">
         <h1 className="text-3xl font-bold mb-6">Terms of Use</h1>
-        <p className="text-sm text-gray-500 mb-8">Last Updated: April 29th, 2025</p>
+        <p className="text-sm text-gray-500 mb-8">Last Updated: April 29th, 2026</p>
 
         <section className="mb-8">
           <h2 className="text-2xl font-semibold mb-4">1. Introduction</h2>
