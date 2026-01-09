@@ -50,7 +50,7 @@ export function HeroSection() {
           <div className="space-y-6 relative">
             {/* Title on a single line with adjusted styling - pure black/white */}
             <motion.h1
-              className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl text-black dark:text-white whitespace-nowrap overflow-hidden text-ellipsis"
+              className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl text-black dark:text-white md:whitespace-nowrap"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}

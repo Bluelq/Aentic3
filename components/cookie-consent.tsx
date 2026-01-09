@@ -108,24 +108,24 @@ export function CookieConsent() {
     <>
       {/* Main Cookie Banner */}
       {showBanner && (
-        <div className="fixed bottom-0 left-0 right-0 z-50 bg-white dark:bg-gray-900 shadow-lg border-t border-gray-200 dark:border-gray-700 p-4 md:p-6">
+        <div className="fixed bottom-0 left-0 right-0 z-50 bg-white dark:bg-gray-900 shadow-lg border-t border-gray-200 dark:border-gray-700 p-3 md:p-6">
           <div className="container mx-auto">
-            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 md:gap-4">
               <div className="flex-1">
-                <h3 className="text-lg font-semibold mb-2">Cookie Consent</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-300 mb-2">
+                <h3 className="text-base md:text-lg font-semibold mb-1 md:mb-2">Cookie Consent</h3>
+                <p className="text-xs md:text-sm text-gray-600 dark:text-gray-300 mb-1 md:mb-2">
                   We use cookies to enhance your browsing experience, serve personalized ads or content, and analyze our
                   traffic. By clicking "Accept All", you consent to our use of cookies.
                 </p>
-                <Button variant="link" className="text-sm p-0 h-auto text-primary" onClick={() => setOpen(true)}>
+                <Button variant="link" className="text-xs md:text-sm p-0 h-auto text-primary" onClick={() => setOpen(true)}>
                   Customize Settings
                 </Button>
               </div>
-              <div className="flex flex-col sm:flex-row gap-2">
-                <Button variant="outline" onClick={acceptNecessary} className="whitespace-nowrap">
+              <div className="flex flex-row gap-2 w-full md:w-auto">
+                <Button variant="outline" onClick={acceptNecessary} className="whitespace-nowrap text-xs md:text-sm px-3 py-2 flex-1 md:flex-none">
                   Necessary Only
                 </Button>
-                <Button onClick={acceptAll} className="whitespace-nowrap">
+                <Button onClick={acceptAll} className="whitespace-nowrap text-xs md:text-sm px-3 py-2 flex-1 md:flex-none">
                   Accept All
                 </Button>
               </div>
@@ -353,24 +353,24 @@ export function CookieConsent() {
       )}
 
       {/* Cookie Footer */}
-      <div className="fixed bottom-0 left-0 right-0 z-40 bg-gray-100 dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 py-2 px-4 text-xs text-center">
-        <div className="container mx-auto flex flex-wrap justify-center gap-x-4 gap-y-1 items-center">
-          <span className="text-gray-600 dark:text-gray-300">We use cookies to improve your experience.</span>
-          <div className="flex gap-2 items-center">
-            <Button variant="link" className="h-auto p-0 text-xs text-primary" onClick={() => setOpen(true)}>
-              Cookie Settings
+      <div className="fixed bottom-0 left-0 right-0 z-40 bg-gray-100 dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 py-1.5 md:py-2 px-2 md:px-4 text-xs text-center">
+        <div className="container mx-auto flex flex-col md:flex-row flex-wrap justify-center gap-x-3 md:gap-x-4 gap-y-1 items-center">
+          <span className="text-gray-600 dark:text-gray-300 text-[10px] md:text-xs">We use cookies to improve your experience.</span>
+          <div className="flex flex-wrap gap-x-2 md:gap-x-3 gap-y-1 items-center justify-center">
+            <Button variant="link" className="h-auto p-0 text-[10px] md:text-xs text-primary" onClick={() => setOpen(true)}>
+              Settings
             </Button>
-            <span className="text-gray-400">|</span>
-            <Link href="/cookie-policy" className="text-primary hover:underline text-xs">
+            <span className="text-gray-400 hidden sm:inline">|</span>
+            <Link href="/cookie-policy" className="text-primary hover:underline text-[10px] md:text-xs">
               Cookie Policy
             </Link>
-            <span className="text-gray-400">|</span>
-            <Link href="/privacy" className="text-primary hover:underline text-xs">
-              Privacy Policy
+            <span className="text-gray-400 hidden sm:inline">|</span>
+            <Link href="/privacy" className="text-primary hover:underline text-[10px] md:text-xs">
+              Privacy
             </Link>
-            <span className="text-gray-400">|</span>
-            <Link href="/terms" className="text-primary hover:underline text-xs">
-              Terms of Use
+            <span className="text-gray-400 hidden sm:inline">|</span>
+            <Link href="/terms" className="text-primary hover:underline text-[10px] md:text-xs">
+              Terms
             </Link>
           </div>
         </div>
