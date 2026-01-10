@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ArrowRight, FileText, Book, BookOpen } from "lucide-react"
+import { ArrowRight, FileText, BookOpen } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 export default function DocumentationPage() {
@@ -14,24 +14,7 @@ export default function DocumentationPage() {
             Understanding the fundamentals and applications of AI.
           </p>
 
-          <div className="grid gap-8 md:grid-cols-2">
-            <div className="bg-white dark:bg-black p-6 rounded-lg border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow">
-              <div className="flex items-start mb-4">
-                <Book className="h-8 w-8 text-black dark:text-white mr-4" />
-                <h2 className="text-2xl font-bold text-black dark:text-white">Understanding AI - A Beginner's Guide</h2>
-              </div>
-              <p className="text-black dark:text-white mb-6">
-                Dive into the world of Artificial Intelligence. This comprehensive guide explains the core concepts of
-                AI, how different types of AI work, common ways AI is used today, and explores potential future
-                applications. Perfect for anyone new to the field seeking a clear and detailed understanding.
-              </p>
-              <Button asChild className="cta-button">
-                <a href="/documents/ai-fundamentals-ebook.pdf" download="AI-Fundamentals-Ebook.pdf">
-                  Download Ebook <ArrowRight className="ml-2 h-4 w-4" />
-                </a>
-              </Button>
-            </div>
-
+          <div className="grid gap-8">
             <div className="bg-white dark:bg-black p-6 rounded-lg border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow">
               <div className="flex items-start mb-4">
                 <BookOpen className="h-8 w-8 text-black dark:text-white mr-4" />
