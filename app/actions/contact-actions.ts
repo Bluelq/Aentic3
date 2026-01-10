@@ -13,14 +13,36 @@ interface ContactFormData {
 
 export async function sendContactEmail(formData: ContactFormData) {
   try {
+    // Validate environment variables
+    const smtpHost = process.env.SMTP_HOST
+    const smtpPort = process.env.SMTP_PORT
+    const smtpUser = process.env.SMTP_USER
+    const smtpPassword = process.env.SMTP_PASSWORD
+
+    if (!smtpHost || !smtpPort || !smtpUser || !smtpPassword) {
+      console.error("Missing SMTP configuration:", {
+        host: !!smtpHost,
+        port: !!smtpPort,
+        user: !!smtpUser,
+        password: !!smtpPassword,
+      })
+      throw new Error("Email service is not configured. Please contact support.")
+    }
+
     // Create a transporter using the SMTP credentials
+    // For Gmail/Google Workspace, port 587 with STARTTLS is recommended
     const transporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST,
-      port: Number(process.env.SMTP_PORT),
-      secure: process.env.SMTP_PORT === "465", // true for 465, false for other ports
+      host: smtpHost,
+      port: Number(smtpPort),
+      secure: smtpPort === "465", // true for 465, false for other ports (587, 25)
       auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASSWORD,
+        user: smtpUser,
+        pass: smtpPassword,
+      },
+      // Additional options for better compatibility with Google Workspace
+      tls: {
+        // Don't fail on invalid certs (useful for development, remove in production if needed)
+        rejectUnauthorized: true,
       },
     })
 
@@ -55,13 +77,38 @@ Subscribe to updates: ${formData.subscribe ? "Yes" : "No"}
       `,
     }
 
+    // Verify connection before sending (optional but helpful for debugging)
+    await transporter.verify()
+
     // Send the email
-    await transporter.sendMail(mailOptions)
+    const info = await transporter.sendMail(mailOptions)
+
+    console.log("Email sent successfully:", info.messageId)
 
     return { success: true }
   } catch (error) {
+    // Enhanced error logging for debugging
     console.error("Error sending email:", error)
-    throw new Error("Failed to send email")
+
+    if (error instanceof Error) {
+      // Log specific error details
+      console.error("Error details:", {
+        message: error.message,
+        name: error.name,
+        stack: error.stack,
+      })
+
+      // Provide user-friendly error messages
+      if (error.message.includes("Invalid login")) {
+        throw new Error("Email authentication failed. Please contact support.")
+      } else if (error.message.includes("connection")) {
+        throw new Error("Unable to connect to email server. Please try again later.")
+      } else if (error.message.includes("not configured")) {
+        throw new Error(error.message) // Pass through our custom message
+      }
+    }
+
+    throw new Error("Failed to send email. Please try again or contact us at info@aentic.ai")
   }
 }
 
