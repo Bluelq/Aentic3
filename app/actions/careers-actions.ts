@@ -1,19 +1,19 @@
 "use server"
 
-import nodemailer from "nodemailer"
+import { Resend } from "resend"
 
 export async function sendCareersForm(formData: Record<string, string>) {
   try {
-    // Create a transporter using the SMTP credentials
-    const transporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST,
-      port: Number(process.env.SMTP_PORT),
-      secure: process.env.SMTP_PORT === "465", // true for 465, false for other ports
-      auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASSWORD,
-      },
-    })
+    // Validate Resend API key
+    const resendApiKey = process.env.RESEND_API_KEY
+
+    if (!resendApiKey) {
+      console.error("Missing RESEND_API_KEY environment variable")
+      throw new Error("Email service is not configured. Please contact support.")
+    }
+
+    // Initialize Resend
+    const resend = new Resend(resendApiKey)
 
     // Format the questions and answers for the email
     const geographyQuestions = [
@@ -91,18 +91,40 @@ export async function sendCareersForm(formData: Record<string, string>) {
     </div>
     `
 
-    // Send the email
-    await transporter.sendMail({
-      from: `"Aentic Careers" <${process.env.SMTP_USER}>`,
+    // Send email using Resend
+    const { data, error } = await resend.emails.send({
+      from: "Aentic Careers <noreply@aentic.ai>",
       to: "kobo@aentic.ai",
       subject: "New Career Application Submission",
       text: textContent,
       html: htmlContent,
     })
 
+    if (error) {
+      console.error("Resend API error:", error)
+      throw new Error(error.message || "Failed to send application")
+    }
+
+    console.log("Career application sent successfully via Resend:", data?.id)
+
     return { success: true }
   } catch (error) {
-    console.error("Error sending email:", error)
-    throw new Error("Failed to send application")
+    console.error("Error sending career application:", error)
+
+    if (error instanceof Error) {
+      console.error("Error details:", {
+        message: error.message,
+        name: error.name,
+        stack: error.stack,
+      })
+
+      if (error.message.includes("not configured")) {
+        throw new Error(error.message)
+      } else if (error.message.includes("API key")) {
+        throw new Error("Email service authentication failed. Please contact support.")
+      }
+    }
+
+    throw new Error("Failed to send application. Please try again or contact us at info@aentic.ai")
   }
 }
