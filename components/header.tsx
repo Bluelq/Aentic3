@@ -114,7 +114,6 @@ export function Header() {
                   {insightsOpen && (
                     <div className="flex flex-col gap-3 ml-4 mt-2">
                       {[
-                        { title: "Blog", href: "/blog" },
                         { title: "Documentation", href: "/insights/documentation" },
                       ].map((item) => (
                         <Link
@@ -220,11 +219,6 @@ export function Header() {
                 <NavigationMenuContent>
                   <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
                     {[
-                      {
-                        title: "Blog",
-                        href: "/blog",
-                        description: "Insights and updates from our team",
-                      },
                       {
                         title: "Documentation",
                         href: "/insights/documentation",

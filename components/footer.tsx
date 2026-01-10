@@ -77,11 +77,6 @@ export function Footer() {
                   Careers
                 </Link>
               </li>
-              <li>
-                <Link href="/blog" className="text-black dark:text-white hover:underline">
-                  Blog
-                </Link>
-              </li>
             </ul>
           </div>
           <div>
